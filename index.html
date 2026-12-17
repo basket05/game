@@ -1,10 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
-<html lang="es">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <title>Basket Team</title>
-<meta name="claude:search" content="Juego de baloncesto en horizontal para móvil: arrastra y suelta para lanzar el balón al aro. Eliges tu jugadora del equipo, creas tu avatar, juegas varios modos que se desbloquean y compites en un ranking compartido.">
+<meta name="claude:search" content="Jeu de basket en mode paysage pour mobile : glisse et relâche pour lancer le ballon dans le panier. Choisis ta joueuse, crée ton avatar, joue plusieurs modes à débloquer et affronte le classement commun.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--ac:#ff7a1a;color-scheme:dark}
@@ -134,37 +134,37 @@ tr:nth-child(even) td{background:rgba(255,255,255,.06)}
 </style>
 </head>
 <body>
-<div id="rot"><div class="ph">📱</div><div>Gira tu teléfono</div><small>Este juego se juega en horizontal</small></div>
+<div id="rot"><div class="ph">📱</div><div>Tourne ton téléphone</div><small>Ce jeu se joue en mode paysage</small></div>
 <div id="app">
 <canvas id="c" width="1280" height="720"></canvas>
 <div id="hud" class="hide">
-<button class="hb" id="hsnd" aria-label="Sonido">🔊</button>
-<button class="hb" id="hhelp" aria-label="Ayuda">?</button>
-<button id="pbtn" class="hb" aria-label="Pausa">❚❚</button>
-<button class="hb" id="hquit" aria-label="Salir">X</button>
+<button class="hb" id="hsnd" aria-label="Son">🔊</button>
+<button class="hb" id="hhelp" aria-label="Aide">?</button>
+<button id="pbtn" class="hb" aria-label="Pause">❚❚</button>
+<button class="hb" id="hquit" aria-label="Quitter">X</button>
 </div>
 
 <div id="quit" class="ov hide">
-<div class="pp"><div class="pt">¿Salir del juego?</div><div class="psub">No se guardarán los puntos de esta partida.</div></div>
-<div class="hexrow"><button class="hexplay" id="qyes" aria-label="Sí">✔</button><button class="hexplay" id="qno" aria-label="No">✖</button></div>
+<div class="pp"><div class="pt">Quitter le jeu ?</div><div class="psub">Les points de cette partie ne seront pas enregistrés.</div></div>
+<div class="hexrow"><button class="hexplay" id="qyes" aria-label="Oui">✔</button><button class="hexplay" id="qno" aria-label="No">✖</button></div>
 </div>
 
 <div id="title" class="ov">
 <canvas id="tc" width="1280" height="720"></canvas>
 <div class="logo"><span id="ttl">Basket Team</span><small>Basket Shots</small></div>
-<button class="big" id="tplay">Jugar ▶</button>
-<button class="big sm" id="trank">Ranking</button>
+<button class="big" id="tplay">Jouer ▶</button>
+<button class="big sm" id="trank">Classement</button>
 </div>
 
 <div id="prof" class="ov hide">
 <div class="card">
-<h2>Tu nombre</h2>
+<h2>Ton pseudo</h2>
 <div class="chars" id="avs" style="display:none"></div>
-<div class="mut">Elige tu nombre (ej: sophie, marc, léa)</div>
-<input id="pnick" maxlength="14" placeholder="Tu pseudo">
+<div class="mut">Choisis ton pseudo (ex : sophie, marc, léa)</div>
+<input id="pnick" maxlength="14" placeholder="Ton pseudo">
 <div id="pstat" class="pstat">&nbsp;</div>
-<div class="row"><button id="psaveprof">Guardar perfil</button><button class="sec" id="pcancel">Cancelar</button></div>
-<button class="sec" id="preset" style="font-size:11px;padding:4px 10px;opacity:.8">Reiniciar mi progreso</button>
+<div class="row"><button id="psaveprof">Enregistrer le profil</button><button class="sec" id="pcancel">Annuler</button></div>
+<button class="sec" id="preset" style="font-size:11px;padding:4px 10px;opacity:.8">Réinitialiser ma progression</button>
 </div>
 </div>
 
@@ -172,7 +172,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,.06)}
 <canvas id="mc" width="1920" height="1080"></canvas>
 <button class="rb" id="back">←</button>
 <button class="rb" id="rank">🏆</button>
-<div class="tt"><h2 class="hd">Elige jugadora</h2><div class="pn" id="pname"></div><button class="pill" id="myprof" style="display:none"></button></div>
+<div class="tt"><h2 class="hd">Choisis ta joueuse</h2><div class="pn" id="pname"></div><button class="pill" id="myprof" style="display:none"></button></div>
 <div class="arr"><button id="prev">◀</button><button id="next">▶</button></div>
 <div class="side">
 <div id="modes" class="modes"></div>
@@ -180,7 +180,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,.06)}
 </div>
 
 <div id="how" class="ov hide">
-<h2 class="hd">Cómo se juega</h2>
+<h2 class="hd">Comment jouer</h2>
 <div class="pan">
 <svg viewBox="0 0 180 126" aria-hidden="true">
 <defs><linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b878"/><stop offset="1" stop-color="#b9783a"/></linearGradient>
@@ -194,58 +194,58 @@ tr:nth-child(even) td{background:rgba(255,255,255,.06)}
 <path d="M23 94 H49 M36 81 V107 M26.5 85 Q36 94 26.5 103 M45.5 85 Q36 94 45.5 103" stroke="#5a2a05" stroke-width="1.3" fill="none"/>
 </svg>
 <div class="steps">
-<div class="st"><span class="ic">👆</span><span>MANTÉN PULSADO Y DESLIZA EL DEDO PARA APUNTAR</span></div>
-<div class="st"><span class="ic">🏀</span><span>SUELTA EL DEDO PARA LANZAR EL BALÓN</span></div>
-<div class="st"><span class="ic">⚡</span><span>LANZA LO MÁS RÁPIDO POSIBLE PARA CONSEGUIR BONIFICACIONES EXTRA</span></div>
-<div class="st y"><span class="ic">⭐</span><span>ALCANZA LA PUNTUACIÓN OBJETIVO PARA DESBLOQUEAR NUEVOS CONTENIDOS</span></div>
+<div class="st"><span class="ic">👆</span><span>MAINTIENS APPUYÉ ET GLISSE LE DOIGT POUR VISER</span></div>
+<div class="st"><span class="ic">🏀</span><span>RELÂCHE LE DOIGT POUR LANCER LE BALLON</span></div>
+<div class="st"><span class="ic">⚡</span><span>TIRE LE PLUS VITE POSSIBLE POUR OBTENIR DES BONUS</span></div>
+<div class="st y"><span class="ic">⭐</span><span>ATTEINS LE SCORE OBJECTIF POUR DÉBLOQUER DE NOUVEAUX CONTENUS</span></div>
 </div>
 </div>
-<div class="row"><label class="mut" id="hlab"><input type="checkbox" id="hskip" style="width:auto;vertical-align:middle"> No volver a mostrar</label><button class="big sm" id="hgo">¡Jugar!</button><button class="big sm" id="hback">← Volver</button></div>
+<div class="row"><label class="mut" id="hlab"><input type="checkbox" id="hskip" style="width:auto;vertical-align:middle"> Ne plus afficher</label><button class="big sm" id="hgo">Jouer !</button><button class="big sm" id="hback">← Retour</button></div>
 </div>
 
 <div id="pause" class="ov hide">
-<div class="pp"><div class="pt">Juego en pausa</div><div class="ps">Puntos: <b id="pscore">0</b></div></div>
-<div class="hexwrap"><button class="hexplay" id="presume" aria-label="Continuar">▶</button></div>
+<div class="pp"><div class="pt">Jeu en pause</div><div class="ps">Points : <b id="pscore">0</b></div></div>
+<div class="hexwrap"><button class="hexplay" id="presume" aria-label="Continuer">▶</button></div>
 <div class="pbs">
-<button class="big sm" id="psave">Guardar mis puntos y salir</button>
-<button class="big sm" id="prestart">Reiniciar</button>
-<button class="big sm" id="phome">Inicio (sin guardar)</button>
+<button class="big sm" id="psave">Enregistrer mes points et quitter</button>
+<button class="big sm" id="prestart">Recommencer</button>
+<button class="big sm" id="phome">Accueil (sans enregistrer)</button>
 </div>
 </div>
 
 <div id="over" class="ov hide">
-<h2 id="otitle">¡Tiempo!</h2>
+<h2 id="otitle">Temps écoulé !</h2>
 <div class="fin" id="final">0</div>
 <div class="mut" id="msg"></div>
 <div class="mut" id="unl" style="color:#ffb066;font-weight:700"></div>
 <div class="grid2">
-<button class="big sm" id="again">Jugar otra vez</button>
-<button class="big sm" id="chg">Cambiar jugadora / modo</button>
-<button class="big sm" id="rank2">Ver ranking</button>
-<button class="big sm" id="home">Inicio</button>
+<button class="big sm" id="again">Rejouer</button>
+<button class="big sm" id="chg">Changer de joueuse / mode</button>
+<button class="big sm" id="rank2">Voir le classement</button>
+<button class="big sm" id="home">Accueil</button>
 </div>
 </div>
 
 <div id="res" class="ov hide">
-<div class="rsp"><div class="tgt">OBJETIVO<b id="rtg">700</b></div>
-<div class="hd" id="rmode">Principiante</div>
-<div class="row"><span>Puntuación</span><b id="rcur">0</b></div>
-<div class="row"><span>Canastas</span><b id="rsh">10 x 100</b></div>
-<div class="row"><span>Bonus tiempo <small id="rtt"></small></span><b id="rtb">0</b></div>
-<div class="tot"><span>PUNTUACIÓN TOTAL<br><small id="rrec" style="color:#fff"></small></span><b id="rtot">0</b></div></div>
-<button class="big sm" id="rcont">Continuar</button>
+<div class="rsp"><div class="tgt">OBJECTIF<b id="rtg">700</b></div>
+<div class="hd" id="rmode">Débutant</div>
+<div class="row"><span>Score</span><b id="rcur">0</b></div>
+<div class="row"><span>Paniers</span><b id="rsh">10 x 100</b></div>
+<div class="row"><span>Bonus temps <small id="rtt"></small></span><b id="rtb">0</b></div>
+<div class="tot"><span>SCORE TOTAL<br><small id="rrec" style="color:#fff"></small></span><b id="rtot">0</b></div></div>
+<button class="big sm" id="rcont">Continuer</button>
 </div>
 <div id="unlk" class="ov hide">
 <div class="rsp"><div class="ul" id="ult"></div><div style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:58px">🔓</div></div>
-<button class="big sm" id="ucont">Continuar</button>
+<button class="big sm" id="ucont">Continuer</button>
 </div>
 
 <div id="board" class="ov hide">
-<button class="rb" id="close" aria-label="Volver">←</button>
-<h2 id="bh">Clasificaciones</h2>
+<button class="rb" id="close" aria-label="Retour">←</button>
+<h2 id="bh">Classements</h2>
 <div id="blist"></div>
 <div id="tview" style="width:100%">
-<div class="mut" id="bmsg">Cargando…</div>
+<div class="mut" id="bmsg">Chargement…</div>
 <table id="tbl"></table>
 </div>
 </div>
@@ -256,17 +256,17 @@ tr:nth-child(even) td{background:rgba(255,255,255,.06)}
 const TEAM_NAME = "Basket Team";
 // img: ruta o imagen en base64 del jugador (PNG transparente). Si está vacío, se dibuja uno provisional.
 const CHARACTERS = [
-  {name:"Jugadora 1", color:"#e63946", num:"7",  img:""},
-  {name:"Jugadora 2", color:"#1d7bd8", num:"23", img:"", lock:{m:"beginner", n:700, text:"Supera 700 puntos en Principiante", show:"Supera el modo Principiante para desbloquear."}},
-  {name:"Jugadora 3", color:"#2a9d4a", num:"10", img:"", lock:{m:"pro", n:1000, text:"Supera 1000 puntos en Pro", show:"Supera el modo Pro para desbloquear."}},
-  {name:"Jugadora 4", color:"#8e44ad", num:"5",  img:"", lock:{m:"inferno", n:2500, text:"Supera 2500 puntos en Inferno", show:"Supera el modo Infierno para desbloquear."}},
-  {name:"Jugadora 5", color:"#f4a000", num:"11", img:"", lock:{s:5, text:"Consigue 5 canastas seguidas", show:"Anota 5 canastas en el modo Contrarreloj para desbloquear."}}
+  {name:"Joueuse 1", color:"#e63946", num:"7",  img:""},
+  {name:"Joueuse 2", color:"#1d7bd8", num:"23", img:"", lock:{m:"beginner", n:700, text:"Dépasse 700 points en Débutant", show:"Dépasse le mode Débutant pour débloquer."}},
+  {name:"Joueuse 3", color:"#2a9d4a", num:"10", img:"", lock:{m:"pro", n:1000, text:"Dépasse 1000 points en Pro", show:"Dépasse le mode Pro pour débloquer."}},
+  {name:"Joueuse 4", color:"#8e44ad", num:"5",  img:"", lock:{m:"inferno", n:2500, text:"Dépasse 2500 points en Inferno", show:"Dépasse le mode Inferno pour débloquer."}},
+  {name:"Joueuse 5", color:"#f4a000", num:"11", img:"", lock:{s:5, text:"Marque 5 paniers d'affilée", show:"Marque 5 paniers d'affilée en mode Contre-la-montre pour débloquer."}}
 ];
 const MODES = {
-  beginner: {name: "Principiante", w: 80, time: 120, every: 2},
+  beginner: {name: "Débutant", w: 80, time: 120, every: 2},
   pro: {name: "Pro", w: 62, time: 120, every: 1, lock: {m: "beginner", pts: 700}},
   inferno: {name: "Inferno", w: 52, time: 120, every: 1, lock: {m: "pro", pts: 1000}},
-  attack: {name: "Contrarreloj", w: 66, time: 20, every: 1, bonus: 3, lock: {m: "inferno", pts: 2500}},
+  attack: {name: "Contre-la-montre", w: 66, time: 20, every: 1, bonus: 3, lock: {m: "inferno", pts: 2500}},
   blazing: {name: "Blazing Inferno", w: 44, time: 120, every: 1, lock: {m: "attack", pts: 2000}}
 };
 let mode = "beginner";
@@ -675,8 +675,8 @@ function drawBonus() {
     if (drag) {
       const P = bPar(vec()); g.fillStyle = "rgba(76,217,100,.95)";
       for (let i = 1; i <= 34; i++) { const p = i * .03; if (p > 1.02) break; const x = BS.x + (BR_.x - BS.x) * p, y = BS.y - bH(P, p) * BKY; g.beginPath(); g.arc(x, y, 3.2, 0, 7); g.fill(); }
-    } else if (B.t > 90) { g.textAlign = "center"; g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(W / 2 - 150, 318, 300, 26); g.fillStyle = "#fff"; g.font = "bold 14px system-ui"; g.fillText("Arrastra hacia atrás y suelta para tirar", W / 2, 336); }
-    if (B.t < 90) bBanner("¡TIRO EXTRA!", "+500 puntos si entra", B.t / 10);
+    } else if (B.t > 90) { g.textAlign = "center"; g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(W / 2 - 150, 318, 300, 26); g.fillStyle = "#fff"; g.font = "bold 14px system-ui"; g.fillText("Tire en arrière et relâche pour tirer", W / 2, 336); }
+    if (B.t < 90) bBanner("TIR BONUS !", "+500 points si ça rentre", B.t / 10);
     return;
   }
   if (ph === "fly" || (ph === "res" && B.air === 2)) {
@@ -700,15 +700,15 @@ function drawBonus() {
     g.restore(); drawParts();
     if (B.flash > 0) { g.fillStyle = "rgba(255,255,255," + B.flash / 14 + ")"; g.fillRect(0, 0, W, H); }
   }
-  if (ph === "res") { if (B.res === 1) bBanner("¡CANASTA!", "+500", B.rt / 10); else bBanner("¡FUERA!", "", B.rt / 10); }
+  if (ph === "res") { if (B.res === 1) bBanner("PANIER !", "+500", B.rt / 10); else bBanner("RATÉ !", "", B.rt / 10); }
 }
 function hudDraw() {
   const tt = Math.ceil(tLeft);
   const tg = Object.values(MODES).find(m => m.lock && m.lock.m === mode);
-  plate(8, 8, 100, "PUNTOS", score, false, tg ? "/" + tg.lock.pts : "");
+  plate(8, 8, 100, "POINTS", score, false, tg ? "/" + tg.lock.pts : "");
   plate(8, 58, 100, "COMBO", streak >= 3 ? "🔥 x2" : "-");
-  plate(W - 108, 8, 100, "TIEMPO", Math.floor(tt / 60) + ":" + String(tt % 60).padStart(2, "0"), true);
-  plate(W - 108, 58, 100, "TIROS", (B ? shots + 1 : shots) + "/10", true);
+  plate(W - 108, 8, 100, "TEMPS", Math.floor(tt / 60) + ":" + String(tt % 60).padStart(2, "0"), true);
+  plate(W - 108, 58, 100, "TIRS", (B ? shots + 1 : shots) + "/10", true);
 }
 function draw() {
   g.clearRect(0, 0, W, H);
@@ -771,7 +771,7 @@ function draw() {
     g.fillStyle = "rgba(255,200,0,.28)"; g.fillRect(-W, -22, W * 2, 44);
     g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 38 : 80, a = -Math.PI / 2 + i * Math.PI / 5; g.lineTo(Math.cos(a) * r, Math.sin(a) * r * .95 + 4); } g.closePath();
     g.fillStyle = "#6a22c0"; g.fill(); g.lineWidth = 5; g.strokeStyle = "#ffc400"; g.lineJoin = "round"; g.stroke();
-    g.textAlign = "center"; g.fillStyle = "#ffd23f"; g.font = "900 17px system-ui"; g.fillText("¡PERFECTO!", 0, -2);
+    g.textAlign = "center"; g.fillStyle = "#ffd23f"; g.font = "900 17px system-ui"; g.fillText("PARFAIT !", 0, -2);
     g.fillStyle = "#fff"; g.font = "900 24px system-ui"; g.fillText("+" + popV, 0, 24);
     g.restore();
   }
@@ -779,7 +779,7 @@ function draw() {
     g.fillStyle = "rgba(18,6,45,.62)"; g.fillRect(0, 150, W, 56);
     g.textAlign = "center"; g.fillStyle = "#ffd23f"; g.font = "bold 14px system-ui"; g.fillText(MODES[mode].name.toUpperCase(), W / 2, 171);
     g.globalAlpha = .65 + .35 * Math.sin(Date.now() / 260);
-    g.fillStyle = "#fff"; g.font = "bold 22px system-ui"; g.fillText("👆 TOCA PARA EMPEZAR", W / 2, 197);
+    g.fillStyle = "#fff"; g.font = "bold 22px system-ui"; g.fillText("👆 TOUCHE POUR COMMENCER", W / 2, 197);
     g.globalAlpha = 1;
   }
 }
@@ -874,10 +874,10 @@ function drawMenu() {
 drawMenu();
 (function mloop() { if (!$("menu").classList.contains("hide") && isOpen(sel) && CHARACTERS[sel].im && !CHARACTERS[sel].pose) drawMenu(); requestAnimationFrame(mloop); })();
 const LOCKTXT = {
-  beginner: "Supera el modo Principiante con más de 700 puntos para desbloquear.",
-  pro: "Supera el modo Profesional con más de 1000 puntos para desbloquear.",
-  inferno: "Supera el modo Infierno con más de 2500 puntos para desbloquear.",
-  attack: "Consigue 2000 puntos en el modo Contrarreloj para desbloquear."
+  beginner: "Dépasse le mode Débutant avec plus de 700 points pour débloquer.",
+  pro: "Dépasse le mode Pro avec plus de 1000 points pour débloquer.",
+  inferno: "Dépasse le mode Inferno avec plus de 2500 points pour débloquer.",
+  attack: "Obtiens 2000 points en mode Contre-la-montre pour débloquer."
 };
 function renderModes() {
   const bx = $("modes"); bx.textContent = "";
@@ -906,8 +906,8 @@ function buildAvs() {
   });
 }
 const show = id => ["title", "menu", "prof"].forEach(i => $(i).classList.toggle("hide", i !== id));
-function paintProf() { $("myprof").textContent = profile ? profile.name + " · cambiar perfil" : ""; }
-function openProf(f) { profFrom = f || "title"; setTimeout(chkNick, 0); $("pnick").value = profile ? profile.name : ""; av = profile ? profile.ch : 0; $("psaveprof").textContent = profile ? "Continuar" : "Guardar y continuar"; buildAvs(); show("prof"); }
+function paintProf() { $("myprof").textContent = profile ? profile.name + " · changer de profil" : ""; }
+function openProf(f) { profFrom = f || "title"; setTimeout(chkNick, 0); $("pnick").value = profile ? profile.name : ""; av = profile ? profile.ch : 0; $("psaveprof").textContent = profile ? "Continuer" : "Enregistrer et continuer"; buildAvs(); show("prof"); }
 let nickOK = false, chkId = 0;
 async function nameFree(n) {
   if (!(dbReady && uid)) return true;
@@ -921,10 +921,10 @@ async function chkNick() {
   const n = $("pnick").value.trim().slice(0, 14), st = $("pstat"), b = $("psaveprof"), id = ++chkId;
   nickOK = false; b.disabled = true; st.className = "pstat";
   if (!n) { st.innerHTML = "&nbsp;"; return; }
-  if (profile && n === profile.name) { nickOK = true; b.disabled = false; st.textContent = "✔ Es tu nombre"; st.className = "pstat ok"; return; }
-  st.textContent = "Comprobando…";
+  if (profile && n === profile.name) { nickOK = true; b.disabled = false; st.textContent = "✔ C'est ton pseudo"; st.className = "pstat ok"; return; }
+  st.textContent = "Vérification…";
   const f = await nameFree(n); if (id !== chkId) return;
-  nickOK = f; b.disabled = !f; st.textContent = f ? "✔ Disponible" : "✖ Ya existe, prueba otro"; st.className = "pstat " + (f ? "ok" : "no");
+  nickOK = f; b.disabled = !f; st.textContent = f ? "✔ Disponible" : "✖ Déjà pris, essaie un autre"; st.className = "pstat " + (f ? "ok" : "no");
 }
 let nt; $("pnick").oninput = () => { clearTimeout(nt); nickOK = false; $("psaveprof").disabled = true; nt = setTimeout(chkNick, 300); };
 async function saveProf() {
@@ -950,7 +950,7 @@ function sub() {
     rows.sort((a, b) => b.pts - a.pts); rows = rows.slice(0, 50); renderBoard();
   });
 }
-function boardList() { $("bh").textContent = "Clasificaciones"; renderBoard(); }
+function boardList() { $("bh").textContent = "Classements"; renderBoard(); }
 (async () => {
   try {
     if (!window.claude) return;
@@ -963,13 +963,13 @@ function boardList() { $("bh").textContent = "Clasificaciones"; renderBoard(); }
 })();
 function renderBoard() {
   const t = $("tbl"); t.textContent = "";
-  $("bmsg").textContent = !dbReady ? "El ranking no está disponible en este momento." : rows.length ? "" : "Aún no hay puntajes. ¡Sé el primero!";
-  const h = t.insertRow(); ["Pseudo", "Modo", "Puntos"].forEach(x => { const c = document.createElement("th"); c.textContent = x; h.appendChild(c); });
+  $("bmsg").textContent = !dbReady ? "Le classement n'est pas disponible pour le moment." : rows.length ? "" : "Aucun score pour l'instant. Sois le premier !";
+  const h = t.insertRow(); ["Pseudo", "Mode", "Points"].forEach(x => { const c = document.createElement("th"); c.textContent = x; h.appendChild(c); });
   rows.forEach((r, i) => {
     const tr = t.insertRow();
     const c = tr.insertCell(), k = document.createElement("canvas"); k.width = 30; k.height = 34; k.style.cssText = "display:inline-block;width:30px;height:34px;vertical-align:middle;margin-right:6px";
     if (CHARACTERS[r.ch]) drawChar(k.getContext("2d"), CHARACTERS[r.ch], 15, 33, .26);
-    c.appendChild(k); c.appendChild(document.createTextNode((i + 1) + ". " + (r.name || "Jugador")));
+    c.appendChild(k); c.appendChild(document.createTextNode((i + 1) + ". " + (r.name || "Joueur")));
     tr.insertCell().textContent = MODES[r.mode].name;
     tr.insertCell().textContent = r.pts;
   });
@@ -977,12 +977,12 @@ function renderBoard() {
 let unlLines = [], endingW = false;
 function finishRun() {
   const tb = Math.floor(tLeft) * 5, cur = score, sh = made; score += tb; $("rcur").textContent = cur; $("rsh").textContent = sh; $("rtb").textContent = tb; $("rtt").textContent = "(" + Math.floor(tLeft) + " s)";
-  $("rmode").textContent = MODES[mode].name; const tg = Object.values(MODES).find(m => m.lock && m.lock.m === mode); $("rtg").textContent = tg ? tg.lock.pts : "-"; $("rrec").textContent = score > (LB[mode] || 0) ? "¡NUEVO RÉCORD!" : "";
+  $("rmode").textContent = MODES[mode].name; const tg = Object.values(MODES).find(m => m.lock && m.lock.m === mode); $("rtg").textContent = tg ? tg.lock.pts : "-"; $("rrec").textContent = score > (LB[mode] || 0) ? "NOUVEAU RECORD !" : "";
   $("rtot").textContent = score; end(false, true);
 }
 async function end(early, win) {
   if (!early) sfx.end();
-  $("quit").classList.add("hide"); $("pause").classList.add("hide"); $("pbtn").classList.add("hide"); $("otitle").textContent = early ? "Partida guardada" : "¡Tiempo!";
+  $("quit").classList.add("hide"); $("pause").classList.add("hide"); $("pbtn").classList.add("hide"); $("otitle").textContent = early ? "Partie enregistrée" : "Temps écoulé !";
   st = "over"; $("final").textContent = score; $("msg").textContent = "";
   const was = CHARACTERS.map((_, i) => isOpen(i));
   const mo = k => !MODES[k].lock || (LB[MODES[k].lock.m] || 0) >= MODES[k].lock.pts, wasM = Object.keys(MODES).map(mo);
@@ -991,18 +991,18 @@ async function end(early, win) {
   try { localStorage.setItem("bt", JSON.stringify(LB)); } catch (e) {}
   renderModes();
   const nw = CHARACTERS.filter((c, i) => !was[i] && isOpen(i)).map(c => c.name);
-  const nm = Object.keys(MODES).filter((k, i) => !wasM[i] && mo(k)).map(k => "modo " + MODES[k].name), all = nw.concat(nm);
-  $("unl").textContent = all.length ? "🎉 ¡Desbloqueado: " + all.join(" y ") + "!" : "";
-  unlLines = nm.map(m => "¡" + m.toUpperCase() + " DESBLOQUEADO!").concat(nw.map(() => "¡NUEVA JUGADORA DESBLOQUEADA!"));
+  const nm = Object.keys(MODES).filter((k, i) => !wasM[i] && mo(k)).map(k => "mode " + MODES[k].name), all = nw.concat(nm);
+  $("unl").textContent = all.length ? "🎉 Débloqué : " + all.join(" et ") + " !" : "";
+  unlLines = nm.map(m => m.toUpperCase() + " DÉBLOQUÉ !").concat(nw.map(() => "NOUVELLE JOUEUSE DÉBLOQUÉE !"));
   if (win) { sfx.score(); $("res").classList.remove("hide"); } else $("over").classList.remove("hide");
-  if (!dbReady || !uid) { $("msg").textContent = "Ranking no disponible."; return; }
+  if (!dbReady || !uid) { $("msg").textContent = "Classement indisponible."; return; }
   try {
     const ref = db.doc("scores/" + uid), snap = await ref.get();
     const d = snap.exists ? snap.data() : {}, k = "b_" + mode, prev = d[k] || 0;
-    const name = profile ? profile.name : "Jugador";
+    const name = profile ? profile.name : "Joueur";
     await ref.set({...d, name, ch: profile ? profile.ch : sel, [k]: Math.max(score, prev)});
-    $("msg").textContent = score > prev ? "🎉 ¡Nuevo récord personal!" : "Tu récord: " + prev;
-  } catch (e) { $("msg").textContent = "No se pudo guardar tu puntaje."; }
+    $("msg").textContent = score > prev ? "🎉 Nouveau record personnel !" : "Ton record : " + prev;
+  } catch (e) { $("msg").textContent = "Impossible d'enregistrer ton score."; }
 }
 const showBoard = () => { boardList(); $("board").classList.remove("hide"); };
 $("rcont").onclick = () => { if (unlLines.length) { $("ult").innerHTML = unlLines.join("<br>"); go("res", "unlk"); } else { renderModes(); drawMenu(); go("res", "menu"); } };
@@ -1062,8 +1062,8 @@ $("phome").onclick = () => { st = "menu"; $("pbtn").classList.add("hide"); drawT
 document.addEventListener("visibilitychange", () => { if (document.hidden) pauseGame(); });
 $("myprof").onclick = () => openProf("menu"); $("psaveprof").onclick = saveProf;
 $("pcancel").onclick = () => show(profFrom);
-let rt; $("preset").onclick = () => { const b = $("preset"); if (b.dataset.a !== "1") { b.dataset.a = "1"; b.textContent = "¿Seguro? Toca otra vez"; clearTimeout(rt); rt = setTimeout(() => { b.dataset.a = ""; b.textContent = "Reiniciar mi progreso"; }, 3000); return; }
-  b.dataset.a = ""; b.textContent = "Progreso reiniciado ✔"; LB = {}; try { localStorage.removeItem("bt"); } catch (e) {} renderModes(); drawMenu(); };
+let rt; $("preset").onclick = () => { const b = $("preset"); if (b.dataset.a !== "1") { b.dataset.a = "1"; b.textContent = "Sûr ? Appuie encore"; clearTimeout(rt); rt = setTimeout(() => { b.dataset.a = ""; b.textContent = "Réinitialiser ma progression"; }, 3000); return; }
+  b.dataset.a = ""; b.textContent = "Progression réinitialisée ✔"; LB = {}; try { localStorage.removeItem("bt"); } catch (e) {} renderModes(); drawMenu(); };
 $("chg").onclick = () => { renderModes(); drawMenu(); go("over", "menu"); };
 let pend = null, helping = false;
 function askStart(k) {
