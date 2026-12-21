@@ -208,6 +208,34 @@ tr:nth-child(even) td{background:rgba(255,255,255,.06)}
 #title #tsnd{left:88.28%;top:2.34%;width:4.90%;height:7.44%}
 #title #thelp{left:93.78%;top:2.34%;width:4.90%;height:7.44%}
 </style>
+<style id="skin2">
+#board{justify-content:flex-start;gap:0;padding:8px 14px 8px;background:radial-gradient(ellipse at 50% 0,#202D4D,#11182E 70%)}
+#board:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(135deg,#E30613 0 10px,#940D20 10px 20px)}
+#board .rb{position:absolute;left:10px;top:12px;z-index:2;width:34px;height:34px;border-radius:50%;background:#E30613;color:#fff;border:3px solid #fff;font-size:18px;box-shadow:0 3px 0 #940D20}
+#bh{font-family:var(--f-title);font-size:28px;color:#fff;letter-spacing:2px;margin:6px 0 4px;text-shadow:0 3px 0 #940D20,0 0 0 #000;font-weight:400}
+#bh:before,#bh:after{content:"★";color:var(--gold);font-size:16px;margin:0 10px;vertical-align:middle}
+#btabs{display:flex;gap:5px;margin-bottom:5px}
+#btabs button{font-family:var(--f-btn);font-size:11px;letter-spacing:.5px;padding:5px 12px;color:#fff;background:#202D4D;border:2px solid #3a4a75;border-radius:6px;transform:skewX(-8deg);box-shadow:0 3px 0 #070b18}
+#btabs button.on{background:linear-gradient(#FFE15E,#FFD43B);color:#11182E;border-color:#fff;box-shadow:0 3px 0 #b88a00}
+#btabs button:active{transform:skewX(-8deg) translateY(2px)}
+#bmsg{color:#c9d2ee;font-size:12px;font-weight:700;min-height:0}
+#bmsg:empty{display:none}
+#brows{width:100%;max-width:520px;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:3px;padding:2px 2px}
+.br{display:flex;align-items:center;gap:8px;background:linear-gradient(#202D4D,#16203a);border:2px solid #2c3b66;border-left:4px solid #E30613;border-radius:6px;padding:2px 8px;flex:none;height:30px;box-sizing:border-box;text-align:left}
+.br.me{background:linear-gradient(#FFE15E,#FFD43B);border-color:#fff;border-left-color:#E30613;color:#11182E;box-shadow:0 0 10px rgba(255,212,59,.6)}
+.br .rk{flex:none;width:22px;height:22px;border-radius:50%;background:#0b1022;color:#fff;font-family:var(--f-num);font-size:13px;line-height:22px;text-align:center;font-weight:700}
+.br.me .rk{background:#11182E;color:var(--gold)}
+.br .rk.m1{background:radial-gradient(#fff3a6,#FFD43B 60%,#c99700);color:#5a3d00;box-shadow:0 0 0 2px #fff6}
+.br .rk.m2{background:radial-gradient(#fff,#cfd5e2 60%,#8f98ad);color:#2b3348}
+.br .rk.m3{background:radial-gradient(#ffd7a8,#d98a3d 60%,#97551a);color:#3a1d00}
+.br .bav{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#202D4D}
+.br .pn{flex:1;font-family:var(--f-num);font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br .sc{font-family:var(--f-num);font-size:16px;font-weight:700;color:var(--gold)}
+.br.me .sc{color:#11182E}
+#bme{width:100%;max-width:520px;flex:none;margin-top:5px;padding-top:4px;border-top:2px solid #E30613;color:#c9d2ee;font-size:12px;font-weight:700;text-align:center;position:relative}
+#bme:empty{display:none}
+#bme .ml{display:block;font-family:var(--f-num);font-size:11px;color:var(--gold);letter-spacing:1px;text-align:left;margin-bottom:2px}
+</style>
 </head>
 <body>
 <div id="rot"><div class="ph">📱</div><div>Tourne ton téléphone</div><small>Ce jeu se joue en mode paysage</small></div>
@@ -320,12 +348,11 @@ tr:nth-child(even) td{background:rgba(255,255,255,.06)}
 
 <div id="board" class="ov hide">
 <button class="rb" id="close" aria-label="Retour">←</button>
-<h2 id="bh">Classements</h2>
-<div id="blist"></div>
-<div id="tview" style="width:100%">
-<div class="mut" id="bmsg">Chargement…</div>
-<table id="tbl"></table>
-</div>
+<h2 id="bh">CLASSEMENT</h2>
+<div id="btabs"><button data-m="general">GÉNÉRAL</button><button data-m="beginner">DÉBUTANT</button><button data-m="pro">PRO</button><button data-m="inferno">INFERNO</button></div>
+<div id="bmsg"></div>
+<div id="brows"></div>
+<div id="bme"></div>
 </div>
 </div>
 
@@ -1087,11 +1114,15 @@ function draw() {
   if (pa < 1100 && st !== "ready") {
     const k = Math.min(1, pa / 160), sc = .6 + .4 * (1 - Math.pow(1 - k, 3)), al = pa > 800 ? 1 - (pa - 800) / 300 : 1;
     g.save(); g.globalAlpha = al; g.translate(W / 2, 128); g.scale(sc, sc);
-    g.fillStyle = "rgba(255,200,0,.28)"; g.fillRect(-W, -22, W * 2, 44);
+    g.fillStyle = "rgba(17,24,46,.55)"; g.fillRect(-W, -20, W * 2, 40);
+    g.fillStyle = "rgba(227,6,19,.85)"; g.fillRect(-W, -22, W * 2, 3); g.fillRect(-W, 19, W * 2, 3);
     g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 38 : 80, a = -Math.PI / 2 + i * Math.PI / 5; g.lineTo(Math.cos(a) * r, Math.sin(a) * r * .95 + 4); } g.closePath();
-    g.fillStyle = "#6a22c0"; g.fill(); g.lineWidth = 5; g.strokeStyle = "#ffc400"; g.lineJoin = "round"; g.stroke();
-    g.textAlign = "center"; g.fillStyle = "#ffd23f"; g.font = "900 17px system-ui"; g.fillText("PARFAIT !", 0, -2);
-    g.fillStyle = "#fff"; g.font = "900 24px system-ui"; g.fillText("+" + popV, 0, 24);
+    g.save(); g.translate(0, 5); g.fillStyle = "#940D20"; g.fill(); g.restore();
+    const sg = g.createLinearGradient(0, -80, 0, 80); sg.addColorStop(0, "#FF2A3A"); sg.addColorStop(1, "#E30613");
+    g.fillStyle = sg; g.fill(); g.lineWidth = 5; g.strokeStyle = "#FFD43B"; g.lineJoin = "round"; g.stroke();
+    g.textAlign = "center"; g.lineWidth = 3; g.strokeStyle = "#11182E";
+    g.font = "17px Bungee, Russo One, system-ui"; g.strokeText("PARFAIT !", 0, -2); g.fillStyle = "#FFD43B"; g.fillText("PARFAIT !", 0, -2);
+    g.font = "700 28px Rajdhani, system-ui"; g.strokeText("+" + popV, 0, 25); g.fillStyle = "#fff"; g.fillText("+" + popV, 0, 25);
     g.restore();
   }
   if (st === "ready") {
@@ -1236,12 +1267,7 @@ function paintProf() { $("myprof").textContent = profile ? profile.name + " · c
 function openProf(f) { profFrom = f || "title"; setTimeout(chkNick, 0); $("pnick").value = profile ? profile.name : ""; av = profile ? profile.ch : 0; $("psaveprof").textContent = profile ? "Continuer" : "Enregistrer et continuer"; buildAvs(); show("prof"); }
 let nickOK = false, chkId = 0;
 async function nameFree(n) {
-  if (!(dbReady && uid)) return true;
-  try {
-    const s = await db.collection("scores").limit(200).get(); let free = true;
-    s.forEach(d => { const v = d.data(); if (d.id !== uid && v && v.name && String(v.name).trim().toLowerCase() === n.toLowerCase()) free = false; });
-    return free;
-  } catch (e) { return true; }
+  try { return (await sbRpc("pseudo_available", {p: n}, 6000)) !== false; } catch (e) { return true; }
 }
 async function chkNick() {
   const n = $("pnick").value.trim().slice(0, 14), st = $("pstat"), b = $("psaveprof"), id = ++chkId;
@@ -1257,49 +1283,78 @@ async function saveProf() {
   const n = $("pnick").value.trim().slice(0, 14);
   if (!n) { $("pnick").focus(); return; }
   if (!(profile && n === profile.name) && !(await nameFree(n))) { chkNick(); return; }
+  try { await sbRpc("set_profile", {p_pseudo: n, p_avatar: 0}, 6000); } catch (e) { if (e.message === "pseudo_pris") { chkNick(); return; } }
   av = 0; profile = {name: n, ch: 0}; sel = 0;
   try { localStorage.setItem("btp", JSON.stringify(profile)); } catch (e) {}
   paintProf(); renderModes(); drawMenu(); show("menu");
-  if (dbReady && uid) { try { const ref = db.doc("scores/" + uid), s = await ref.get(); await ref.set({...(s.exists ? s.data() : {}), name: n, ch: av}); } catch (e) {} }
 }
 paintProf();
 const turn = d => { sel = (sel + CHARACTERS.length + d) % CHARACTERS.length; drawMenu(); renderModes(); };
 $("prev").onclick = () => turn(-1); $("next").onclick = () => turn(1);
 
-/* ----- ranking compartido ----- */
-let db = null, uid = null, rows = [], dbReady = false, unsub = null, bmode = "beginner";
-function sub() {
-  if (!dbReady || unsub) return;
-  unsub = db.collection("scores").limit(200).onSnapshot(s => {
-    rows = [];
-    s.docs.forEach(d => { const p = d.data(); Object.keys(MODES).forEach(k => { if (p["b_" + k] > 0) rows.push({name: p.name, ch: p.ch, mode: k, pts: p["b_" + k]}); }); });
-    rows.sort((a, b) => b.pts - a.pts); rows = rows.slice(0, 50); renderBoard();
-  });
-}
-function boardList() { $("bh").textContent = "Classements"; renderBoard(); }
-(async () => {
+/* ----- ranking en ligne (Supabase) : solo URL y clave PUBLICA ----- */
+const SB_URL = "https://xcjocobndasclabzekyc.supabase.co", SB_KEY = "sb_publishable_v40upUIqmrBbEHVQBlIi_g_rxoULXJQ";
+const SBMODES = ["beginner", "pro", "inferno"];
+let SBS = null; try { SBS = JSON.parse(localStorage.getItem("btsb") || "null"); } catch (e) {}
+function sbSave(d) { SBS = {at: d.access_token, rt: d.refresh_token, exp: Date.now() + (d.expires_in || 3600) * 1000 - 60000}; try { localStorage.setItem("btsb", JSON.stringify(SBS)); } catch (e) {} }
+async function sbFetch(path, opt, tm) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), tm || 8000);
   try {
-    if (!window.claude) return;
-    const u = await claude.use("user"); db = await claude.use("db");
-    if (!db || !u) return;
-    uid = await u.id(); dbReady = true;
-    try { const s = await db.doc("scores/" + uid).get(); if (s.exists && s.data().name) { const p = s.data(); profile = {name: p.name, ch: 0}; try { localStorage.setItem("btp", JSON.stringify(profile)); } catch (e) {} paintProf(); drawMenu(); drawTitle(); } } catch (e) {}
-    sub();
-  } catch (e) { console.error(e); }
-})();
-function renderBoard() {
-  const t = $("tbl"); t.textContent = "";
-  $("bmsg").textContent = !dbReady ? "Le classement n'est pas disponible pour le moment." : rows.length ? "" : "Aucun score pour l'instant. Sois le premier !";
-  const h = t.insertRow(); ["Pseudo", "Mode", "Points"].forEach(x => { const c = document.createElement("th"); c.textContent = x; h.appendChild(c); });
-  rows.forEach((r, i) => {
-    const tr = t.insertRow();
-    const c = tr.insertCell(), k = document.createElement("canvas"); k.width = 30; k.height = 34; k.style.cssText = "display:inline-block;width:30px;height:34px;vertical-align:middle;margin-right:6px";
-    if (CHARACTERS[r.ch]) drawChar(k.getContext("2d"), CHARACTERS[r.ch], 15, 33, .26);
-    c.appendChild(k); c.appendChild(document.createTextNode((i + 1) + ". " + (r.name || "Joueur")));
-    tr.insertCell().textContent = MODES[r.mode].name;
-    tr.insertCell().textContent = r.pts;
-  });
+    const r = await fetch(SB_URL + path, Object.assign({signal: c.signal}, opt)), tx = await r.text(); let j = null; try { j = tx ? JSON.parse(tx) : null; } catch (e) {}
+    if (!r.ok) { const e = new Error((j && (j.message || j.msg || j.error_description)) || ("HTTP " + r.status)); e.status = r.status; throw e; }
+    return j;
+  } finally { clearTimeout(t); }
 }
+async function sbAuth(tm) {
+  if (SBS && SBS.exp > Date.now()) return SBS;
+  const H = {apikey: SB_KEY, "Content-Type": "application/json"};
+  if (SBS && SBS.rt) {
+    try { sbSave(await sbFetch("/auth/v1/token?grant_type=refresh_token", {method: "POST", headers: H, body: JSON.stringify({refresh_token: SBS.rt})}, tm)); return SBS; }
+    catch (e) { if (!e.status || e.status >= 500) throw e; SBS = null; }
+  }
+  sbSave(await sbFetch("/auth/v1/signup", {method: "POST", headers: H, body: "{}"}, tm)); return SBS;
+}
+async function sbRpc(fn, args, tm) {
+  const s = await sbAuth(tm);
+  return sbFetch("/rest/v1/rpc/" + fn, {method: "POST", headers: {apikey: SB_KEY, Authorization: "Bearer " + s.at, "Content-Type": "application/json"}, body: JSON.stringify(args || {})}, tm);
+}
+const sbOffline = e => !e || !e.status || e.status >= 500;
+let rows = [], myRank = null, bmode = "general", bTok = 0, bTimer = 0, bOff = false;
+function avCanvas(ch, z) {
+  const k = document.createElement("canvas"); k.width = k.height = z * 2; k.className = "bav"; const x = k.getContext("2d"), c = CHARACTERS[ch] || CHARACTERS[0];
+  x.fillStyle = "#202D4D"; x.fillRect(0, 0, z * 2, z * 2);
+  const im = c.pose;
+  if (im && im.complete && im.naturalWidth) { const sw = im.naturalWidth * .6; x.drawImage(im, (im.naturalWidth - sw) / 2, im.naturalHeight * .01, sw, sw, 0, 0, z * 2, z * 2); }
+  else { x.scale(z / 17, z / 17); drawChar(x, c, 17, 33, .26); }
+  return k;
+}
+function brow(r) {
+  const d = document.createElement("div"); d.className = "br" + (r.is_me ? " me" : "");
+  const rk = document.createElement("span"); rk.className = "rk" + (r.rank <= 3 ? " m" + r.rank : ""); rk.textContent = r.rank; d.appendChild(rk);
+  d.appendChild(avCanvas(r.avatar, 15));
+  const n = document.createElement("span"); n.className = "pn"; n.textContent = r.pseudo || "Joueur"; d.appendChild(n);
+  const p = document.createElement("span"); p.className = "sc"; p.textContent = Number(r.score).toLocaleString("fr-FR") + " pts"; d.appendChild(p);
+  return d;
+}
+function renderBoard() {
+  document.querySelectorAll("#btabs button").forEach(b => b.classList.toggle("on", b.dataset.m === bmode));
+  const L = $("brows"), me = $("bme"); L.textContent = ""; me.textContent = "";
+  if (bOff) { $("bmsg").textContent = "Classement en ligne indisponible pour le moment. Tu peux continuer à jouer !"; return; }
+  $("bmsg").textContent = rows.length ? "" : "Aucun score pour l'instant. Sois la première !";
+  rows.forEach(r => L.appendChild(brow(r)));
+  if (myRank) { const lb = document.createElement("span"); lb.className = "ml"; lb.textContent = "TA POSITION"; me.appendChild(lb); me.appendChild(brow(Object.assign({is_me: true}, myRank))); }
+  else if (profile) { me.textContent = "Joue pour entrer au classement !"; }
+}
+async function loadBoard(quiet) {
+  const tok = ++bTok, m = bmode;
+  if (!quiet) { $("bmsg").textContent = "Chargement…"; $("brows").textContent = ""; $("bme").textContent = ""; }
+  try {
+    const t = await sbRpc("get_leaderboard", {p_mode: m}), me = await sbRpc("get_my_rank", {p_mode: m});
+    if (tok !== bTok) return; rows = t || []; myRank = (me && me[0]) || null; bOff = false;
+  } catch (e) { if (tok !== bTok) return; bOff = true; rows = []; myRank = null; }
+  renderBoard();
+}
+document.querySelectorAll("#btabs button").forEach(b => b.onclick = () => { bmode = b.dataset.m; loadBoard(); });
 let unlLines = [], endingW = false;
 function finishRun() {
   const tb = Math.floor(tLeft) * 5, cur = score, sh = made; score += tb; $("rcur").textContent = cur; $("rsh").textContent = sh + " / " + MODES[mode].goal; $("rtb").textContent = tb; $("rtt").textContent = "(" + Math.floor(tLeft) + " s)";
@@ -1322,21 +1377,21 @@ async function end(early, win) {
   $("unl").textContent = all.length ? "🎉 Débloqué : " + all.join(" et ") + " !" : "";
   unlLines = nm.map(m => m.toUpperCase() + " DÉBLOQUÉ !").concat(nw.map(() => "NOUVELLE JOUEUSE DÉBLOQUÉE !"));
   if (win) { sfx.score(); $("res").classList.remove("hide"); } else $("over").classList.remove("hide");
-  if (!dbReady || !uid) { $("msg").textContent = "Classement indisponible."; return; }
+  if (!SBMODES.includes(mode) || score <= 0) return;
+  $("msg").textContent = "Envoi du score…";
   try {
-    const ref = db.doc("scores/" + uid), snap = await ref.get();
-    const d = snap.exists ? snap.data() : {}, k = "b_" + mode, prev = d[k] || 0;
-    const name = profile ? profile.name : "Joueur";
-    await ref.set({...d, name, ch: profile ? profile.ch : sel, [k]: Math.max(score, prev)});
-    $("msg").textContent = score > prev ? "🎉 Nouveau record personnel !" : "Ton record : " + prev;
-  } catch (e) { $("msg").textContent = "Impossible d'enregistrer ton score."; }
+    const ch = sel, send = () => sbRpc("submit_score", {p_mode: mode, p_score: score, p_avatar: ch});
+    let r; try { r = await send(); } catch (e) { if (e.message === "sans_profil" && profile) { await sbRpc("set_profile", {p_pseudo: profile.name, p_avatar: ch}); r = await send(); } else throw e; }
+    r = Array.isArray(r) ? r[0] : r;
+    $("msg").textContent = r.is_record ? "🎉 Nouveau record en ligne !" : "Ton record : " + r.best;
+  } catch (e) { $("msg").textContent = sbOffline(e) ? "Classement en ligne indisponible (pas de connexion)." : e.message === "trop_rapide" ? "Score déjà envoyé, réessaie dans quelques secondes." : "Impossible d'enregistrer ton score."; }
 }
-const showBoard = () => { boardList(); $("board").classList.remove("hide"); };
+const showBoard = () => { $("board").classList.remove("hide"); loadBoard(); clearInterval(bTimer); bTimer = setInterval(() => { if ($("board").classList.contains("hide")) clearInterval(bTimer); else loadBoard(true); }, 20000); };
 $("rcont").onclick = () => { if (unlLines.length) { $("ult").innerHTML = unlLines.join("<br>"); go("res", "unlk"); } else { renderModes(); drawMenu(); go("res", "menu"); } };
 $("ucont").onclick = () => { renderModes(); drawMenu(); go("unlk", "menu"); };
 $("again").onclick = () => start();
 $("rank").onclick = showBoard; $("rank2").onclick = showBoard;
-$("close").onclick = () => $("board").classList.add("hide");
+$("close").onclick = () => { $("board").classList.add("hide"); clearInterval(bTimer); };
 const go = (hide, show) => { $(hide).classList.add("hide"); $(show).classList.remove("hide"); };
 $("tplay").onclick = () => { renderModes(); drawMenu(); openProf("title"); };
 $("trank").onclick = showBoard;
